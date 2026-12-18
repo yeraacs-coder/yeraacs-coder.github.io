@@ -23,3 +23,11 @@ html.festive div[aria-hidden="true"].pointer-events-none:has(.festive-bulb) > * 
   }
 }
 
+html.festive .festive-login::before {
+  content:""; position:fixed; z-index:4; pointer-events:none;
+  inset:clamp(29px, 7.4vw, 92px) 0 auto; height:48px;
+  background:url("/festive-garland-2027.svg") center top / 340px 45px repeat-x;
+}
+@media(max-width:480px) {
+  html.festive .festive-login::before { height:31px; background-size:225px 30px; }
+}
