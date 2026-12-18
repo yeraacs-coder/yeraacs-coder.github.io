@@ -1,0 +1,16 @@
+/* Time Control: artwork only. No changes to login, schedules or time marks. */
+html.festive svg[aria-hidden="true"][viewBox="0 0 340 170"]{
+  background:url("/festive-fir-2027.svg") center / contain no-repeat;
+  pointer-events:none;
+}
+html.festive svg[aria-hidden="true"][viewBox="0 0 340 170"] > *{visibility:hidden}
+html.festive div[aria-hidden="true"].pointer-events-none:has(.festive-bulb){
+  background:url("/festive-garland-2027.svg") center top / 146px 19px repeat-x;
+  height:19px; bottom:-9px; pointer-events:none;
+}
+html.festive div[aria-hidden="true"].pointer-events-none:has(.festive-bulb) > *{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  html.festive div[aria-hidden="true"].pointer-events-none:has(.festive-bulb){animation:tc-warm-glow 6s ease-in-out infinite}
+  @keyframes tc-warm-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
+}
+
