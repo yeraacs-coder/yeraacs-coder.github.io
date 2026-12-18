@@ -13,6 +13,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>TIME CONTROL</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const now = new Date(), month = now.getMonth(), day = now.getDate();
+        let enabled = (month === 11 && day >= 15) || (month === 0 && day <= 15);
+        try {
+          const preference = localStorage.getItem("tchr-festive");
+          if (preference !== null) enabled = preference === "1";
+        } catch {}
+        const sync = () => {
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = root.classList.contains("festive") ? "#0b3024" : "#1d4ed8";
+        };
+        root.classList.toggle("festive", enabled);
+        sync();
+        new MutationObserver(sync).observe(root, {attributes: true, attributeFilter: ["class"]});
+      })();
+    </script>
     <script type="module" crossorigin src="/festive-build-r2/index-5e78317e.js"></script>
     <link rel="modulepreload" crossorigin href="/festive-build-r2/react-d61afc68.js">
     <link rel="modulepreload" crossorigin href="/festive-build-r2/icons-eff4daea.js">
@@ -21,7 +39,7 @@
     <link rel="modulepreload" crossorigin href="/festive-build-r2/map-3e1be7c3.js">
     <link rel="stylesheet" crossorigin href="/map-e08a1a66.css">
     <link rel="stylesheet" crossorigin href="/index-b36b2f72.css">
-    <link rel="stylesheet" href="/festive-dec2026-v1.css">
+    <link rel="stylesheet" href="/festive-dec2026-v2.css">
   </head>
   <body>
     <div id="root"></div>
