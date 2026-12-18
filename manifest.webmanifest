@@ -1,5 +1,5 @@
 {
-  "name": "TIME CONTROL HR",
+  "name": "TIME CONTROL",
   "short_name": "Time Control",
   "description": "Учёт рабочего времени сотрудников",
   "lang": "ru",
@@ -15,3 +15,4 @@
     { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
+
